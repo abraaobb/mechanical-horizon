@@ -1,11 +1,30 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+import FeatureCard from '../components/FeatureCard.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const features = [
+    { title: 'Performance', description: 'Zero JS por padrão para um carregamento instantâneo.', icon: '🚀' },
+    { title: 'SEO Friendly', description: 'HTML puro que os motores de busca adoram.', icon: '🔍' },
+    { title: 'Design Moderno', description: 'Estilizado com Tailwind CSS para total flexibilidade.', icon: '🎨' },
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page Astro</title>
+</head>
+<body class="bg-slate-900 min-h-screen"> <section class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto px-6 py-20">
+        {features.map(item => (
+            <FeatureCard 
+                title={item.title} 
+                description={item.description} 
+                icon={item.icon} 
+            />
+        ))}
+    </section>
+
+</body>
+</html>
